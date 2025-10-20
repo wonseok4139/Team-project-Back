@@ -1,0 +1,59 @@
+HELP.md
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### logs ###
+logs/
+
+### 충돌방지 공통파일 제외
+test/
+#admin/
+#common/
+#book/
+#payment/
+#user/
+#src/main/java/org/kosmo/kbookprojbe/KBookProjBeApplication.java
+#src/main/java/org/kosmo/kbookprojbe/admin/
+#src/main/java/org/kosmo/kbookprojbe/common/
+#src/main/java/org/kosmo/kbookprojbe/book/
+#src/main/java/org/kosmo/kbookprojbe/payment/
+#src/main/java/org/kosmo/kbookprojbe/user/
+#src/main/resources/log4j2/
+#src/main/resources/mapper/admin/
+#src/main/resources/mapper/book/
+#src/main/resources/mapper/payment/
+#src/main/resources/mapper/user/

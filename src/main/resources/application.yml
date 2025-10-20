@@ -1,0 +1,80 @@
+server:
+    port: 8080
+    tomcat:
+        additional-tld-skip-patterns: "*.jar"
+
+# default Logging 프레임워크 설정 파일을 참조
+logging:
+    config: classpath:log4j2/log4j2-local.yml
+    pattern:
+        console: "${LOGPATTERN_CONSOLE:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}:%line)-%msg%n}"
+
+springdoc:
+    api-docs:
+        enabled: true
+        path: /v3/api-docs
+    swagger-ui:
+        path: /swagger-ui.html
+        enabled: true
+        operations-sorter: method
+        tags-sorter: alpha
+
+info:
+    title: "API 명세서"
+    description: "API 설명"
+    version: "v1"
+
+spring:
+    output:
+        ansi:
+            enabled: always
+    mvc:
+        pathmatch:
+            matching-strategy: ant_path_matcher
+        view:
+            prefix: /
+            suffix: index.html
+    #    throw-exception-if-no-handler-found: false
+    web:
+        resources:
+            static-locations: classpath:/static/
+            # static-locations: classpath:/static/, file:build/resources/main/static/
+            add-mappings: true
+    datasource:
+        url: jdbc:oracle:thin:@localhost:1521/XE
+        username: C##kbook
+        password: Kbook123
+        driver-class-name: oracle.jdbc.OracleDriver
+        hikari:
+            minimum-idle: 5
+            maximum-pool-size: 12
+            idle-timeout: 300000
+            max-lifetime: 1200000
+            connection-timeout: 20000
+            validation-timeout: 3000
+            auto-commit: true
+            pool-name: oraPool
+
+mybatis:
+    mapper-locations: classpath:/mapper/**/*.xml
+    configuration:
+        map-underscore-to-camel-case: true
+#    type-handlers-package: org.kosmo.kbookprojbe.common.util
+#  type-aliases-package: com.projectboard.domain
+
+jwt:
+    # 2. spring Boot Security + Key ??(* ??? 32?? ??? ????? ?)
+    secret:  kUxob7cjzqCmVWfAejqEMgwKzVmDo0nDp5vkfqR/WA4= # Base64 키
+    access-token-expiration: 900000   # 15?
+    refresh-token-expiration: 1209600000  # 14?
+    expiration: 3600000 # 1시간(ms 단위)
+
+cors:
+    allowed-origins: "http://localhost:5173"
+    allowed-methods: "GET,POST,PUT,DELETE,OPTIONS"
+    allowed-headers: "*"
+    allow-credentials: true
+
+kakao:
+    api:
+        key: ce435e245e6e0700ee3ce0d990d27a9c
